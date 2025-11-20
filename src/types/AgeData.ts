@@ -3,17 +3,18 @@ import { TurretStats, UnitStats } from './UnitTypes';
 export interface SpecialAbility {
   name: string;
   damage: number;
-  cooldown: number; // in ms
-  color: string; // Hex code for visual effect
+  cooldown: number; // in ms (Base cooldown)
+  manaCost: number; // NEW: Cost to cast
+  color: string;
   description: string;
 }
 
 export interface AgeData {
-  ageIndex: number; // 0-7
+  ageIndex: number;
   name: string;
-  baseHp: number; // Base HP for the player's base in this age
-  xpRequired: number; // XP needed to evolve to the NEXT age
-  backgroundGradient: string[]; // Array of hex strings for CSS linear-gradient
+  baseHp: number;
+  xpRequired: number;
+  backgroundGradient: string[];
   specialAbility: SpecialAbility;
   units: UnitStats[];
   turrets: TurretStats[];

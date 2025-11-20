@@ -1,15 +1,18 @@
 export enum UpgradeType {
-  ECONOMY = 'ECONOMY', // Increases gold generation
-  FACTORY = 'FACTORY', // Reduces unit train time
-  WORKER = 'WORKER',   // Adds a worker slot
+  ECONOMY = 'ECONOMY',       // +10% Gold Income, +1 Worker Slot
+  FACTORY = 'FACTORY',       // -10% Unit Train Time
+  WORKER = 'WORKER',         // Hire a worker (must assign to Gold or Mana)
+  TURRET = 'TURRET',         // Unlock Turret Slot
+  ABILITY_COOLDOWN = 'ABILITY_COOLDOWN' // NEW: -10% Ability Cooldown
 }
 
 export interface BaseUpgradeStats {
   id: UpgradeType;
   name: string;
   description: string;
-  baseCost: number;    // Cost of Level 1
-  costMultiplier: number; // How much cost increases per level (e.g., 1.5x)
-  valuePerLevel: number;  // e.g., +10 gold/sec or -5% train time
-  maxLevel: number;       // 0 for infinite
+  baseCost: number;    
+  costMultiplier: number; 
+  valuePerLevel: number;  
+  maxLevel: number;       
+  customCosts?: number[]; 
 }

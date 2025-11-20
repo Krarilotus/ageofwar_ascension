@@ -14,73 +14,81 @@
 
 ## 📂 Project Structure
 
-+++bash
+```bash
 src/
 ├── assets/          # Sprites, Audio, Backgrounds
 ├── game/            # Phaser Game Logic
-│   ├── config/      # Game Data (Ages, Units, Upgrades)
-│   ├── entities/    # Classes (Unit, Base, Projectile)
-│   ├── scenes/      # Phaser Scenes (Boot, Preload, Main)
-│   └── systems/     # Managers (Wave, Economy, AI)
-├── store/           # Zustand State Stores (Gold, XP, Queue)
-├── types/           # Strict TypeScript Interfaces
+│   ├── config/      # Game Configuration
+│   │   ├── ages/    # Modular Age Definitions (Age1_Stone.ts, etc.)
+│   │   ├── AgeConfig.ts
+│   │   ├── GlobalConfig.ts
+│   │   └── UpgradeData.ts
+│   ├── scenes/      # Phaser Scenes (MainScene.ts)
+│   └── utils/       # EventBus & Helpers
+├── store/           # Zustand State Stores (Economy, Queue, Workers)
+├── types/           # Strict TypeScript Interfaces (Units, Projectiles)
 └── ui/              # React Components (HUD, Queue, Menus)
-+++
+```
 
 ---
 
 ## 🎮 Gameplay Overview
 
-### The 8 Ages
-Players progress through 8 distinct eras of history (and the future). Evolution requires XP gained from combat.
-1.  **Stone Age:** Primitive melee and slings.
-2.  **Ancient Age:** Spartan tactics and chariots.
-3.  **Medieval Age:** Knights and siege weaponry.
-4.  **Renaissance:** The introduction of Gunpowder and Support units.
-5.  **Industrial:** Tanks, machine guns, and Medics.
-6.  **Modern Age:** Air superiority (Helicopters) and Airstrikes.
-7.  **Cyber Age:** Energy shields, mechs, and lasers.
-8.  **Ascension Age:** Divine entities and the "God Unit".
+### The 8 Ages (Mechanics)
+Players progress through 8 distinct eras of history. Evolution requires XP gained from combat.
+1.  **Stone Age:** Focus on **Knockback**. Features the iconic **Eggomat**.
+2.  **Ancient Age:** Focus on **Piercing** projectiles and Fire.
+3.  **Medieval Age:** Focus on **Ground Control** (Boiling Oil) and Siege arcs.
+4.  **Renaissance:** Focus on **Blind Spots** (Cannons cannot hit melee range).
+5.  **Industrial:** Focus on **Chemical Warfare** (Gas clouds).
+6.  **Modern Age:** Focus on **Tracking** missiles and Air units.
+7.  **Cyber Age:** Focus on **Gravity** (Black Holes) and Energy Shields.
+8.  **Ascension Age:** Divine entities and **Screen-Wiping** beams.
 
-### The God Unit (Arbiter)
+### The God Unit (The Arbiter)
 In Age 8, players can summon **The Arbiter**.
-* **Behavior:** Does not walk. It teleports instantly to the largest cluster of enemies.
-* **Power:** Instantly vaporizes targets.
-* **Limit:** Cannot attack the enemy base directly; used for board control.
+* **Cost:** 2,500,000 Gold.
+* **Stats:** 1,000,000 HP. 90% Resistance to all damage.
+* **Behavior:** Teleports to enemy clusters and unleashes AoE devastation.
 
 ### Economy & Production
-* **Queue System:** Units are queued (FIFO). Queue capacity is 6.
-* **Workers:** Players buy Worker slots (visualized on the base).
-* **Upgrades:**
-    * **Eco Tier:** Increases passive Gold/sec.
-    * **Factory:** Reduces Unit Train Time by % per level.
+* **Dual Currency:**
+    * **Gold:** Used for Units and Turrets.
+    * **Mana:** Used for Special Abilities (Meteors, Airstrikes).
+* **Worker Assignment:** Players must actively assign workers to Gold Mines or Mana Crystals.
+* **Base Evolution:** The base is a single tower that grows vertically. Upgrades unlock 5 distinct turret slots.
+
+### Combat Physics
+We utilize a detailed resistance system, not just HP/Damage:
+* **Resistances:** Units have specific resistance to **Physical, Explosive, Fire, Chemical, Energy, and Void** damage.
+* **Projectiles:** Bullets travel in arcs, Beams pierce instantly, and Missiles accelerate over time.
 
 ---
 
 ## 🛠️ Setup & Development
 
 ### 1. Install Dependencies
-+++bash
+```bash
 npm install
-+++
+```
 
 ### 2. Run Development Server
-+++bash
+```bash
 npm run dev
-+++
+```
 
 ### 3. Build for Production
-+++bash
+```bash
 npm run build
-+++
+```
 
 ---
 
 ## 🗺️ Roadmap
 
 * [x] **Phase 1:** Type Definitions & Data Architecture.
-* [ ] **Phase 2:** Engine Bridge (React + Phaser) & Economy Config.
-* [ ] **Phase 3:** Unit Logic (State Machines & Physics).
-* [ ] **Phase 4:** UI Implementation (Queue & HUD).
-* [ ] **Phase 5:** AI Director & Content Injection.
+* [x] **Phase 2:** Engine Bridge, Advanced Economy, & Content Definition (Ages 1-8).
+* [ ] **Phase 3:** Unit Logic (State Machines, Movement, Combat, Hitboxes).
+* [ ] **Phase 4:** UI Implementation (Queue, HUD, Upgrade Menu).
+* [ ] **Phase 5:** AI Director & Assets.
 * [ ] **Phase 6:** Multiplayer Refactor (Deterministic Lockstep).
